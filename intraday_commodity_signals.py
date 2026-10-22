@@ -108,6 +108,16 @@ def generate_signals(df):
         "reason": " | ".join(reasons),
     }
 
+def get_seconds_until_next_15m():
+    now = datetime.now()
+    # Calculate minutes since the last 15-minute mark
+    minutes_since_last_mark = now.minute % 15
+    # Minutes until the next 15-minute mark
+    minutes_until_next_mark = 15 - minutes_since_last_mark
+    # Total seconds until the next mark, removing current seconds and microseconds
+    seconds_until_next_mark = (minutes_until_next_mark * 60) - now.second - (now.microsecond / 1_000_000)
+    return seconds_until_next_mark
+
 def send_telegram(text):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         return
@@ -146,12 +156,12 @@ def build_telegram_msg(results, interval):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--loop", type=int, default=0)
+    parser.add_argument("--loop", type=int, default=0, help="Sleep interval in seconds. If 0, defaults to 15m smart-sync alignment.")
     parser.add_argument("--telegram", action="store_true")
     parser.add_argument("--interval", default=DEFAULT_INTERVAL, choices=["5m", "15m", "30m"])
     args = parser.parse_args()
     while True:
-        print("Fetching", args.interval, "data...")
+        print(f"[{datetime.now().strftime('%H:%M:%S')}] Fetching {args.interval} data...")
         results = []
         for symbol, name in COMMODITIES.items():
             res = fetch_and_signal(symbol, name, args.interval)
@@ -167,9 +177,18 @@ def main():
                 print("Telegram sent.")
         else:
             print("No data.")
-        if args.loop <= 0:
-            break
+
+    if args.loop > 0:
+        print(f"Sleeping for {args.loop} seconds...")
         time.sleep(args.loop)
+    else:
+        # If running in a non-looping environment (like GitHub Actions),
+        # we should exit after one execution instead of waiting for the next 15m mark.
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            return
+        wait_time = get_seconds_until_next_15m()
+        print(f"Smart-sync: Waiting {round(wait_time, 2)} seconds until next 15m mark...")
+        time.sleep(wait_time)
 
 if __name__ == "__main__":
     main()
