@@ -184,8 +184,9 @@ def main():
     else:
         # If running in a non-looping environment (like GitHub Actions),
         # we should exit after one execution instead of waiting for the next 15m mark.
-        if os.environ.get("GITHUB_ACTIONS") == "true":
-            return
+# GitHub Action Trigger - ensuring scheduler is active
+if os.environ.get("GITHUB_ACTIONS") == "true":
+    return
         wait_time = get_seconds_until_next_15m()
         print(f"Smart-sync: Waiting {round(wait_time, 2)} seconds until next 15m mark...")
         time.sleep(wait_time)
