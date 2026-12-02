@@ -1,23 +1,17 @@
 name: MCX Signals + Paper Bot (INR)
 
-# One short poll per trigger: read the live MCX quote, record the 15m bucket,
-# fire any NEW reversal signal, manage the one-lot rupee paper ledger and send
-# any end-of-day summary that is owed. State lives in data/ and is committed
-# back, so two polls can never repeat the same alert or the same paper trade.
-#
-# Cron is in UTC (IST = UTC+5:30). MCX trades 09:00-23:30 IST:
-#   03:30, 03:45 UTC        = 09:00, 09:15 IST (session open)
-#   04:00-17:45 UTC         = 09:30-23:15 IST
-#   18:00, 18:15 UTC        = 23:30 IST last scan, 23:45 IST EOD report
-# A tick that lands outside those windows still runs the report / heartbeat
-# path, and the reporter sends the newest closed session that is unreported,
-# so a delayed schedule catches up instead of losing the day.
+# GitHub's scheduler fires this workflow only a few times a day even when the
+# cron asks for every 15 minutes, so a one-shot pass almost never saw two
+# 15-minute buckets and could not fire a signal. Each trigger now keeps
+# polling every 60 seconds for a block of time instead of taking a single
+# snapshot, then the end-of-day report and the state commit still run.
 
 on:
   schedule:
-    - cron: '30,45 3 * * 1-5'
-    - cron: '*/15 4-17 * * 1-5'
-    - cron: '0,15 18 * * 1-5'
+    - cron: '30 3 * * 1-5'        # 09:00 IST, session open
+    - cron: '30 4-16 * * 1-5'     # hourly, 10:00-21:00 IST
+    - cron: '15 17 * * 1-5'       # 22:45 IST
+    - cron: '15 18 * * 1-5'       # 23:45 IST, end-of-day report
   workflow_dispatch:
 
 permissions:
@@ -30,7 +24,7 @@ concurrency:
 jobs:
   poll:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -68,17 +62,27 @@ jobs:
           print("Telegram bot OK: @%s" % r.json()["result"].get("username"))
           PY
 
-      - name: Signals + paper engine (one pass)
+      # Poll for 20 minutes (one pass every 60s), then stop on our terms so the
+      # saved state and the end-of-day report still run. 124/137 are `timeout`
+      # stopping the block, not a failure; any other exit code stays red.
+      - name: Signals + paper engine (continuous poll)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          ONCE: '1'
           MAX_BUCKET_GAP_BUCKETS: '2'
           HEARTBEAT_INTERVAL: '1800'
-        run: python intraday_commodity_signals.py
+        run: |
+          set +e
+          timeout --signal=TERM 1200 python intraday_commodity_signals.py --loop 60
+          code=$?
+          if [ "$code" -eq 124 ] || [ "$code" -eq 137 ]; then
+            echo "Poll window elapsed - stopping the continuous loop."
+            exit 0
+          fi
+          exit "$code"
 
       # Idempotent: sends the newest closed session the ledger has not
-      # recorded yet, so this also covers a tick that landed after midnight.
+      # recorded yet, so this also covers a block that ended after midnight.
       - name: End-of-day P&L report
         if: always()
         env:
