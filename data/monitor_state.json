@@ -1,10 +1,36 @@
 {
   "date": "2026-12-02",
-  "last_signal": {},
-  "signals_today": [],
+  "last_signal": {
+    "GOLD": "BEARISH_REVERSAL (15m)_GOLD_1995806",
+    "SILVER": "BEARISH_REVERSAL (15m)_SILVER_1995806",
+    "CRUDEOIL": "BEARISH_REVERSAL (15m)_CRUDEOIL_1995806"
+  },
+  "signals_today": [
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 126546.0,
+      "time": "21:05"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 157020.0,
+      "time": "21:05"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 8168.0,
+      "time": "21:05"
+    }
+  ],
   "last_heartbeat_ts": 1796224908.8795636,
-  "polls_today": 1,
+  "polls_today": 2,
   "eod_date": null,
   "offhours_ping_date": null,
-  "last_poll_ist": "20:51:48"
+  "last_poll_ist": "21:05:30"
 }

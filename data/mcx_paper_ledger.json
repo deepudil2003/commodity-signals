@@ -1,12 +1,61 @@
 {
   "meta": {
     "start_date": "2026-12-02",
-    "total_trades": 0,
+    "total_trades": 3,
     "net_pnl": 0.0,
     "unrealized_pnl": 0.0,
     "last_signal_keys": {}
   },
-  "positions": [],
+  "positions": [
+    {
+      "id": 1,
+      "timestamp": "2026-12-02 21:05:31",
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 126546.0,
+      "sl": 127307.0,
+      "target": 124856.0,
+      "lots": 1,
+      "point_value": 100.0,
+      "lot_label": "1 kg",
+      "status": "OPEN",
+      "pnl": 0.0,
+      "current_price": 126546.0
+    },
+    {
+      "id": 2,
+      "timestamp": "2026-12-02 21:05:32",
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 157020.0,
+      "sl": 158656.0,
+      "target": 153389.0,
+      "lots": 1,
+      "point_value": 30.0,
+      "lot_label": "30 kg",
+      "status": "OPEN",
+      "pnl": 0.0,
+      "current_price": 157020.0
+    },
+    {
+      "id": 3,
+      "timestamp": "2026-12-02 21:05:32",
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 8168.0,
+      "sl": 8247.0,
+      "target": 7993.0,
+      "lots": 1,
+      "point_value": 100.0,
+      "lot_label": "100 bbl",
+      "status": "OPEN",
+      "pnl": 0.0,
+      "current_price": 8168.0
+    }
+  ],
   "daily_history": [],
   "last_reported_date": "2026-12-01"
 }
