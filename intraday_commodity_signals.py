@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Commodity 15-minute reversal signals + one-lot paper bot.
+"""MCX 15-minute reversal signals + one-lot paper bot (Indian market, INR).
 
 Entry point used by GitHub Actions, the systemd service and the FastAPI
 wrapper in ``main.py``.
 
 Each pass:
-  * inside the session (09:00-23:30 IST, Mon-Fri) -> evaluate all five
-    commodities, send any NEW reversal signal, run the one-lot paper engine
+  * inside the MCX session (09:00-23:30 IST, Mon-Fri) -> evaluate all five
+    contracts, send any NEW reversal signal, run the one-lot paper engine
     and send a heartbeat every 30 minutes;
   * after the close -> send the end-of-day P&L summary once;
   * outside the session -> one proof-of-life message per day plus any EOD
     report that is still owed (so a missed post-close run catches up).
 
-State (last signal per commodity, today's signals, heartbeat time, EOD date)
+State (last signal per contract, today's signals, heartbeat time, EOD date)
 is persisted in ``data/monitor_state.json`` so short, frequent polls never
 re-send the same alert and never re-open the same paper trade.
 
@@ -35,7 +35,7 @@ import notify
 import paper_engine
 import paper_reporter
 import signal_engine
-from signal_engine import CommodityFeed, ReversalEngine
+from signal_engine import McxFeed, ReversalEngine
 
 
 STATE_PATH = os.getenv("MONITOR_STATE_PATH", str(config.STATE_PATH))
@@ -46,7 +46,7 @@ ONCE = os.getenv("ONCE", "0").strip() in ("1", "true", "yes", "on")
 signal_engine.FORCE_WINDOW = os.getenv("FORCE_WINDOW", "0").strip() in ("1", "true", "yes", "on")
 signal_engine.FORCE_EOD = os.getenv("FORCE_EOD", "0").strip() in ("1", "true", "yes", "on")
 
-_SCRAPER: CommodityFeed | None = None
+_SCRAPER: McxFeed | None = None
 _ENGINES: dict[str, ReversalEngine] | None = None
 
 
@@ -98,10 +98,10 @@ def eod_due(state: dict, now) -> bool:
 # --------------------------------------------------------------------------- #
 # Runtime
 # --------------------------------------------------------------------------- #
-def runtime() -> tuple[CommodityFeed, dict[str, ReversalEngine]]:
+def runtime() -> tuple[McxFeed, dict[str, ReversalEngine]]:
     global _SCRAPER, _ENGINES
     if _SCRAPER is None:
-        _SCRAPER = CommodityFeed()
+        _SCRAPER = McxFeed()
     if _ENGINES is None:
         _ENGINES = {symbol: ReversalEngine(spec)
                     for symbol, spec in config.COMMODITIES.items()}
@@ -173,7 +173,7 @@ def maybe_heartbeat(all_data: dict, state: dict, force: bool = False) -> bool:
     lines = [signal_engine.status_line(all_data.get(symbol), spec)
              for symbol, spec in config.COMMODITIES.items()]
     return notify.send_telegram(
-        "🟢 *Commodity Monitor Heartbeat*\n"
+        "🟢 *MCX Monitor Heartbeat*\n"
         "Time: `%s` IST\n%s\nScanning %d contracts on 15m bars." % (
             notify.ist_now().strftime("%H:%M:%S"), chr(10).join(lines),
             len(config.COMMODITIES))
@@ -204,7 +204,7 @@ def offhours_ping(all_data: dict, now) -> bool:
     lines = [signal_engine.status_line(all_data.get(symbol), spec)
              for symbol, spec in config.COMMODITIES.items()]
     return notify.send_telegram(
-        "🟡 *Commodity monitor alive - market closed*\n"
+        "🟡 *MCX monitor alive - market closed*\n"
         "Time: `%s` IST\n%s\nNext signal scan: %02d:%02d IST." % (
             now.strftime("%H:%M:%S"), chr(10).join(lines),
             config.SESSION_OPEN_MIN // 60, config.SESSION_OPEN_MIN % 60)
@@ -214,11 +214,11 @@ def offhours_ping(all_data: dict, now) -> bool:
 # --------------------------------------------------------------------------- #
 # One poll
 # --------------------------------------------------------------------------- #
-def run_pass(scraper: CommodityFeed, engines: dict, state: dict) -> bool:
+def run_pass(scraper: McxFeed, engines: dict, state: dict) -> bool:
     """One poll. Returns True when state changed and should be saved."""
     all_data = scraper.fetch_all()
     if not all_data:
-        message = "No market data returned (Yahoo unreachable) - skipping this pass."
+        message = "No market data returned (MCX feed unreachable) - skipping this pass."
         print(message)
         if signal_engine.in_session():
             notify.record_failure(message)
@@ -276,7 +276,7 @@ def run_once() -> bool:
 # --------------------------------------------------------------------------- #
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Commodity 15m reversal signals + one-lot paper bot")
+        description="MCX 15m reversal signals + one-lot paper bot (INR)")
     parser.add_argument("--once", action="store_true", help="run one pass and exit")
     parser.add_argument("--loop", type=int, default=0,
                         help="seconds between passes in continuous mode")
@@ -302,7 +302,7 @@ def main(argv: list[str] | None = None) -> int:
         lines = [signal_engine.status_line(all_data.get(symbol), spec)
                  for symbol, spec in config.COMMODITIES.items()]
         notify.send_telegram(
-            "🟢 *Commodity Monitor Heartbeat* (Test Mode)\n"
+            "🟢 *MCX Monitor Heartbeat* (Test Mode)\n"
             "Time: `%s` IST\n%s\nStatus: active and scanning 15m bars." % (
                 notify.ist_now().strftime("%H:%M:%S"), chr(10).join(lines))
         )
