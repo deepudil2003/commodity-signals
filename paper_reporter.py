@@ -1,4 +1,4 @@
-"""Commodity end-of-day P&L report - same layout as the Nifty advisor's.
+"""MCX end-of-day P&L report in rupees - same layout as the Nifty advisor's.
 
 One Telegram summary per session, sent after the close: trades, WINS/LOSS,
 win rate and P/L. The gate is "the most recent session that has already
@@ -13,11 +13,11 @@ Message format is intentionally identical to ``paper180_reporter.py``:
     Trades: `3`
     WINS / LOSS: `2 / 1`
     Win rate: `66.7%`
-    Realised P/L: `$ +1,234.00`
-    Open: `1` (MTM `$ -50.00`)
-    *Total P/L: $ +1,184.00*
+    Realised P/L: `₹ +1,234.00`
+    Open: `1` (MTM `₹ -50.00`)
+    *Total P/L: ₹ +1,184.00*
 
-    _All time: 42 trades, $ +12,345.00_
+    _All time: 42 trades, ₹ +12,345.00_
 """
 from __future__ import annotations
 
@@ -48,8 +48,10 @@ def load_ledger(path: str | None = None) -> dict:
 
 
 def is_trading_day(day) -> bool:
-    """Futures trade Monday-Friday; weekends have no session."""
-    return day.weekday() < 5
+    """MCX trades Monday-Friday, except on an exchange holiday."""
+    if day.weekday() >= 5:
+        return False
+    return day.isoformat() not in config.HOLIDAYS
 
 
 # --------------------------------------------------------------------------- #

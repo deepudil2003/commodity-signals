@@ -1,21 +1,23 @@
-name: Commodity Signals + Paper Bot
+name: MCX Signals + Paper Bot (INR)
 
-# One short poll per trigger: fetch the 15m bars, fire any NEW reversal
-# signal, manage the one-lot paper ledger and send any end-of-day summary
-# that is owed. State lives in data/ and is committed back, so two polls can
-# never repeat the same alert or the same paper trade.
+# One short poll per trigger: read the live MCX quote, record the 15m bucket,
+# fire any NEW reversal signal, manage the one-lot rupee paper ledger and send
+# any end-of-day summary that is owed. State lives in data/ and is committed
+# back, so two polls can never repeat the same alert or the same paper trade.
 #
-# Cron is in UTC (IST = UTC+5:30):
-#   03:30-17:45 UTC = 09:00-23:15 IST, the liquid futures session.
-#   18:15 UTC       = 23:45 IST, the end-of-day P&L report.
+# Cron is in UTC (IST = UTC+5:30). MCX trades 09:00-23:30 IST:
+#   03:30, 03:45 UTC        = 09:00, 09:15 IST (session open)
+#   04:00-17:45 UTC         = 09:30-23:15 IST
+#   18:00, 18:15 UTC        = 23:30 IST last scan, 23:45 IST EOD report
 # A tick that lands outside those windows still runs the report / heartbeat
 # path, and the reporter sends the newest closed session that is unreported,
 # so a delayed schedule catches up instead of losing the day.
 
 on:
   schedule:
-    - cron: '*/15 3-17 * * 1-5'
-    - cron: '15 18 * * 1-5'
+    - cron: '30,45 3 * * 1-5'
+    - cron: '*/15 4-17 * * 1-5'
+    - cron: '0,15 18 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -71,7 +73,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ONCE: '1'
-          MAX_BAR_AGE_SECONDS: '2700'
+          MAX_BUCKET_GAP_BUCKETS: '2'
           HEARTBEAT_INTERVAL: '1800'
         run: python intraday_commodity_signals.py
 
