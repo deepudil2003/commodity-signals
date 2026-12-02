@@ -72,7 +72,7 @@ def save_ledger(ledger: dict) -> None:
 # --------------------------------------------------------------------------- #
 def _entry_message(pos: dict) -> str:
     return (
-        "\U0001f916 *PAPER MCX AUTO-TRADE ENTERED* \U0001f916\n\n"
+        "🤖 *PAPER MCX AUTO-TRADE ENTERED* 🤖\n\n"
         "Commodity: `%s` (MCX)\n"
         "Direction: `%s`\n"
         "Entry Price: `%s`\n"
@@ -80,7 +80,7 @@ def _entry_message(pos: dict) -> str:
         "Target: `%s`\n"
         "Lot: `1 (%s)`\n"
         "Point Value: `%s`\n\n"
-        "\U0001f4a1 One lot, paper-managed 100%% on Cloud via GitHub Actions."
+        "💡 One lot, paper-managed 100%% on Cloud via GitHub Actions."
     ) % (
         notify.esc(pos["name"]), notify.esc(notify.label(pos["type"])),
         pos["entry"], pos["sl"], pos["target"],
@@ -90,7 +90,7 @@ def _entry_message(pos: dict) -> str:
 
 def _exit_message(pos: dict) -> str:
     return (
-        "\U0001f4e2 *PAPER MCX TRADE CLOSED* \U0001f4e2\n\n"
+        "📢 *PAPER MCX TRADE CLOSED* 📢\n\n"
         "Commodity: `%s`\n"
         "Type: `%s`\n"
         "Exit Price: `%s`\n"

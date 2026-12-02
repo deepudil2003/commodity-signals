@@ -126,10 +126,10 @@ def label(value) -> str:
 
 
 def money(value) -> str:
-    """Signed rupee amount: '\u20b9 +4,920.00' / '\u20b9 -1,150.50'."""
+    """Signed rupee amount: '₹ +4,920.00' / '₹ -1,150.50'."""
     return "%s %s" % (config.CURRENCY, "{:+,.2f}".format(float(value or 0.0)))
 
 
 def currency(value) -> str:
-    """Unsigned rupee amount: '\u20b9 100.00'."""
+    """Unsigned rupee amount: '₹ 100.00'."""
     return "%s %s" % (config.CURRENCY, "{:,.2f}".format(float(value or 0.0)))
