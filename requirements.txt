@@ -1,7 +1,4 @@
-﻿yfinance
-pandas
-numpy
 requests
-ta
+yfinance
 fastapi
 uvicorn
