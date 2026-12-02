@@ -1,12 +1,14 @@
-"""Commodity feed + reversal engine.
+"""MCX feed + reversal engine (Indian market, rupees).
 
 A direct port of ``FreeLiveFeedScraper`` / ``FreeOIReversalEngine`` from
 github.com/deepudil2003/nifty_option_advisor, with the point scale derived
 from each contract's 15-minute ATR instead of hard-coded index points.
 
-Per poll, for one contract:
+Per poll, for one MCX contract:
 
-  * last two 15-minute closes give ``velocity_15m`` in price points,
+  * the front-month price is read from the MCX continuous series,
+  * the price is stored against its 15-minute bucket, and the difference to
+    the previous bucket's close gives ``velocity_15m`` in rupees,
   * velocity is turned into call/put OI changes and a PCR proxy exactly as
     the Nifty engine does,
   * BULLISH_REVERSAL fires when velocity >= threshold, put OI builds and
@@ -15,23 +17,29 @@ Per poll, for one contract:
     PCR <= 0.90,
   * entry is the live price, stop and target come from ATR (1.8x / 2.22 R).
 
-Data quality matters more for futures than for indices: Yahoo keeps serving
-the previous session's bars when the market is shut, and trading those bars
-is what once booked phantom trades in the Nifty repo. Every reading carries
-its bar age, and anything older than ``MAX_BAR_AGE_SECONDS`` is marked stale
-and never traded.
+Data quality matters more for a continuous futures series than for an index:
+
+  * the series rolls into the next contract each month, so a velocity many
+    times the ATR is treated as a roll, not a move, and is never traded;
+  * a poll that lands two or more buckets after the previous one is a
+    missing poll, so its velocity is not a clean 15-minute move;
+  * a quote that is not streaming is marked stale and never traded.
 """
 from __future__ import annotations
 
 import json
+import os
 import ssl
 import time
-import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta
 
 import config
 import notify
+
+SCANNER_URL = "https://scanner.tradingview.com/global/scan"
+COLUMNS = ["close", "open", "high", "low", "volume", "change", "ATR",
+           "open_interest", "update_mode"]
 
 
 # --------------------------------------------------------------------------- #
@@ -46,12 +54,14 @@ FORCE_EOD = False
 
 
 def is_trading_day(day) -> bool:
-    """Futures trade Monday-Friday; weekends have no session."""
-    return day.weekday() < 5
+    """MCX trades Monday-Friday, except on an exchange holiday."""
+    if day.weekday() >= 5:
+        return False
+    return day.isoformat() not in config.HOLIDAYS
 
 
 def in_session(now: datetime | None = None) -> bool:
-    """True inside the commodity session (09:00-23:30 IST, Mon-Fri)."""
+    """True inside the MCX session (09:00-23:30 IST, Mon-Fri)."""
     if FORCE_WINDOW:
         return True
     now = now or ist_now()
@@ -86,24 +96,6 @@ def tick_round(value: float, tick: float) -> float:
     return round(round(float(value) / tick) * tick, 8)
 
 
-def atr(bars: list[dict], period: int = config.ATR_PERIOD) -> float:
-    """Wilder ATR over the supplied bars."""
-    if len(bars) < 2:
-        return 0.0
-    true_ranges = []
-    for index in range(1, len(bars)):
-        high = bars[index]["h"]
-        low = bars[index]["l"]
-        prev_close = bars[index - 1]["c"]
-        true_ranges.append(max(high - low, abs(high - prev_close), abs(low - prev_close)))
-    if not true_ranges:
-        return 0.0
-    value = true_ranges[0]
-    for tr in true_ranges[1:]:
-        value = (value * (period - 1) + tr) / period
-    return value
-
-
 def _num(value, default: float = 0.0) -> float:
     try:
         if value is None:
@@ -116,159 +108,186 @@ def _num(value, default: float = 0.0) -> float:
         return default
 
 
+def bucket_stamp(bucket: int) -> str:
+    """IST time of a 15-minute bucket, for logs and alerts."""
+    return (datetime.utcfromtimestamp(bucket * config.BUCKET_SECONDS)
+            + timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d %H:%M")
+
+
+# --------------------------------------------------------------------------- #
+# Bucket store - the previous 15-minute closes
+# --------------------------------------------------------------------------- #
+class BucketStore:
+    """Per-symbol 15-minute closes, persisted so velocity survives between runs.
+
+    The MCX scanner publishes a live price but no intraday history, so each
+    poll records the price against its bucket. The next poll reads the two
+    most recent buckets and gets velocity without any history API.
+    """
+
+    def __init__(self, path: str | None = None) -> None:
+        self.path = path or os.getenv("MCX_BUCKET_PATH", str(config.BUCKET_PATH))
+        self.data: dict[str, list[dict]] = self._load()
+
+    def _load(self) -> dict:
+        try:
+            with open(self.path, "r") as handle:
+                loaded = json.load(handle)
+            if isinstance(loaded, dict):
+                return {key: list(rows) for key, rows in loaded.items()
+                        if isinstance(rows, list)}
+        except Exception:
+            pass
+        return {}
+
+    def save(self) -> None:
+        directory = os.path.dirname(self.path)
+        if directory:
+            os.makedirs(directory, exist_ok=True)
+        with open(self.path, "w") as handle:
+            json.dump(self.data, handle, indent=2)
+
+    def add(self, symbol: str, bucket: int, close: float,
+            day_volume: float, open_interest: float) -> list[dict]:
+        """Record this bucket's close (replacing a repeat poll) and return rows."""
+        rows = self.data.setdefault(symbol, [])
+        rows[:] = [row for row in rows if int(row.get("b", -1)) != bucket]
+        rows.append({"b": bucket, "c": round(float(close), 4),
+                     "v": _num(day_volume), "oi": _num(open_interest)})
+        rows.sort(key=lambda row: int(row["b"]))
+        del rows[:-max(2, config.BUCKET_HISTORY)]
+        return rows
+
+
 # --------------------------------------------------------------------------- #
 # Feed
 # --------------------------------------------------------------------------- #
-class CommodityFeed:
-    """Yahoo 15-minute bars, direct chart API first, yfinance as fallback."""
+class McxFeed:
+    """Live MCX front-month quotes for every configured contract."""
 
-    def __init__(self) -> None:
+    def __init__(self, buckets: BucketStore | None = None) -> None:
         self.ctx = ssl.create_default_context()
         self.ctx.check_hostname = False
         self.ctx.verify_mode = ssl.CERT_NONE
         self.headers = {
             "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                            "AppleWebKit/537.36 (KHTML, like Gecko) "
-                           "Chrome/120.0.0.0 Safari/537.36")
+                           "Chrome/120.0.0.0 Safari/537.36"),
+            "Content-Type": "application/json",
         }
+        self.buckets = buckets or BucketStore()
 
-    def _measure(self, bars: list[dict], spot=None, prev_close=None,
-                 bar_unix=None) -> dict | None:
-        if not bars:
+    # -- source ------------------------------------------------------------- #
+    def _post(self, tickers: list[str]) -> dict[str, dict]:
+        body = json.dumps({
+            "symbols": {"tickers": tickers, "query": {"types": []}},
+            "columns": COLUMNS,
+        }).encode("utf-8")
+        request = urllib.request.Request(SCANNER_URL, data=body, headers=self.headers)
+        with urllib.request.urlopen(request, context=self.ctx, timeout=20) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        quotes = {}
+        for row in payload.get("data") or []:
+            quotes[str(row.get("s"))] = dict(zip(COLUMNS, row.get("d") or []))
+        return quotes
+
+    # -- measurement -------------------------------------------------------- #
+    def _measure(self, spec: config.CommoditySpec, quote: dict) -> dict | None:
+        close = _num(quote.get("close"))
+        if close <= 0:
             return None
 
-        # Yahoo appends a filler bar that repeats the previous close. Left in
-        # place it makes velocity_15m exactly 0 and suppresses every signal.
-        while len(bars) >= 2 and bars[-1]["c"] == bars[-2]["c"]:
-            bars.pop()
+        now = ist_now()
+        bucket = int(time.time() // config.BUCKET_SECONDS)
+        rows = self.buckets.add(spec.symbol, bucket, close,
+                                _num(quote.get("volume")),
+                                _num(quote.get("open_interest")))
 
-        if len(bars) < max(config.ATR_PERIOD, 5):
-            return None
+        # Velocity is measured against the previous recorded bucket. A repeat
+        # poll in the same bucket is skipped, and a gap of more than
+        # MAX_BUCKET_GAP_BUCKETS means a poll was missed, so the move is not a
+        # clean 15-minute one.
+        previous = None
+        for row in reversed(rows[:-1]):
+            previous = row
+            break
+        gap = (bucket - int(previous["b"])) if previous else None
+        gap_ok = gap is not None and 1 <= gap <= config.MAX_BUCKET_GAP_BUCKETS
 
-        last = bars[-1]
-        velocity = round(last["c"] - bars[-2]["c"], 8)
+        velocity = None
+        volume_ratio = 1.0
+        if previous is not None:
+            velocity = round(close - float(previous["c"]), 4)
+            recent = _num(rows[-1].get("v")) - _num(previous.get("v"))
+            earlier = (0.0 if len(rows) < 3 else
+                       _num(rows[-2].get("v")) - _num(rows[-3].get("v")))
+            if recent > 0 and earlier > 0:
+                # One anomalous print must not gate (or un-gate) the signal.
+                volume_ratio = max(0.1, min(5.0, recent / earlier))
 
-        volume_recent = _num(last.get("v"))
-        volume_prev = _num(bars[-2].get("v"))
-        if volume_recent > 0 and volume_prev > 0:
-            volume_ratio = volume_recent / volume_prev
-        else:
-            volume_ratio = 1.0
-        # One anomalous volume print must not gate (or un-gate) the signal.
-        volume_ratio = max(0.1, min(5.0, volume_ratio))
+        atr_day = _num(quote.get("ATR"))
+        atr_15 = atr_day * config.DAILY_ATR_TO_15M
 
-        bar_unix = bar_unix or last.get("t") or time.time()
-        age = max(0.0, time.time() - float(bar_unix))
+        # A roll into the next contract jumps the continuous series. Treat any
+        # move many times the ATR as that roll and stand aside for one bucket.
+        rollover = bool(velocity is not None and atr_15 > 0
+                        and abs(velocity) > config.MAX_VELOCITY_ATR_MULT * atr_15)
+
+        stale = str(quote.get("update_mode") or "") != "streaming"
 
         return {
-            "spot": round(_num(spot or last["c"]), 6),
-            "prev_close": round(_num(prev_close), 6) if prev_close else None,
+            "symbol": spec.symbol,
+            "display_name": spec.name,
+            "spot": round(close, 4),
+            "open": _num(quote.get("open")),
+            "high": _num(quote.get("high")),
+            "low": _num(quote.get("low")),
+            "day_change_pct": _num(quote.get("change")),
+            "open_interest": int(_num(quote.get("open_interest"))),
             "velocity_15m": velocity,
-            "atr_15": round(atr(bars), 8),
+            "velocity_gap": gap,
+            "gap_ok": gap_ok,
+            "atr_day": round(atr_day, 4),
+            "atr_15": round(atr_15, 4),
             "volume_ratio": round(volume_ratio, 3),
-            "bar_time": datetime.utcfromtimestamp(float(bar_unix) + 19800).strftime("%Y-%m-%d %H:%M:%S"),
-            "age_seconds": int(age),
-            "stale": age > config.MAX_BAR_AGE_SECONDS,
-            "timestamp": ist_now().strftime("%H:%M:%S"),
+            "bucket": bucket,
+            "bar_time": bucket_stamp(bucket),
+            "rollover": rollover,
+            "stale": stale,
+            "timestamp": now.strftime("%H:%M:%S"),
         }
 
-    @staticmethod
-    def _bars_from_yahoo(quote: dict, stamps: list) -> list[dict]:
-        bars = []
-        length = len(stamps)
-        for index in range(length):
-            close = quote["close"][index] if index < len(quote.get("close") or []) else None
-            if close is None:
-                continue
-            bars.append({
-                "t": stamps[index],
-                "h": _num(quote["high"][index], close) if index < len(quote.get("high") or []) else close,
-                "l": _num(quote["low"][index], close) if index < len(quote.get("low") or []) else close,
-                "c": float(close),
-                "v": _num(quote["volume"][index]) if index < len(quote.get("volume") or []) else 0.0,
-            })
-        return bars
-
-    def _fetch_direct(self, domain: str, ticker: str) -> dict | None:
-        quoted = urllib.parse.quote(ticker, safe="")
-        url = ("https://%s/v8/finance/chart/%s?range=5d&interval=15m&includePrePost=false"
-               % (domain, quoted))
-        request = urllib.request.Request(url, headers=self.headers)
-        with urllib.request.urlopen(request, context=self.ctx, timeout=15) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-
-        result = payload["chart"]["result"][0]
-        meta = result.get("meta", {})
-        quote = result["indicators"]["quote"][0]
-        stamps = result.get("timestamp") or []
-        bars = self._bars_from_yahoo(quote, stamps)
-
-        return self._measure(
-            bars,
-            spot=meta.get("regularMarketPrice") or (bars[-1]["c"] if bars else None),
-            prev_close=meta.get("chartPreviousClose") or meta.get("previousClose"),
-            bar_unix=meta.get("regularMarketTime"),
-        )
-
-    def _fetch_yfinance(self, ticker: str) -> dict | None:
-        try:
-            import yfinance as yf
-        except Exception as exc:
-            print("yfinance fallback unavailable for %s: %s" % (ticker, exc))
+    # -- public ------------------------------------------------------------- #
+    def fetch_one(self, spec: config.CommoditySpec, quotes: dict | None = None) -> dict | None:
+        quotes = quotes if quotes is not None else self._post([spec.tv_symbol])
+        quote = quotes.get(spec.tv_symbol)
+        if not quote:
             return None
-        try:
-            frame = yf.download(ticker, period="5d", interval="15m",
-                                progress=False, auto_adjust=False)
-            if frame is None or frame.empty or len(frame) < config.ATR_PERIOD:
-                return None
-            if getattr(frame.columns, "nlevels", 1) > 1:
-                frame.columns = [column[0] for column in frame.columns]
-            bars = []
-            for stamp, row in frame.iterrows():
-                close = row.get("Close")
-                if close is None or close != close:  # NaN
-                    continue
-                bars.append({
-                    "t": int(stamp.timestamp()),
-                    "h": _num(row.get("High"), close),
-                    "l": _num(row.get("Low"), close),
-                    "c": float(close),
-                    "v": _num(row.get("Volume")),
-                })
-            return self._measure(bars)
-        except Exception as exc:
-            print("yfinance fallback failed for %s: %s" % (ticker, exc))
-            return None
-
-    def fetch_one(self, spec: config.CommoditySpec) -> dict | None:
-        data = None
-        for domain in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
-            try:
-                data = self._fetch_direct(domain, spec.symbol)
-                if data:
-                    break
-            except Exception:
-                continue
-        if not data:
-            data = self._fetch_yfinance(spec.symbol)
-        if data:
-            data["symbol"] = spec.symbol
-            data["display_name"] = spec.name
-            data["lot_size"] = spec.lot_size
-            data["tick"] = spec.tick
-        return data
+        return self._measure(spec, quote)
 
     def fetch_all(self) -> dict:
+        specs = list(config.COMMODITIES.values())
+        quotes: dict[str, dict] = {}
+        try:
+            quotes = self._post([spec.tv_symbol for spec in specs])
+        except Exception as exc:
+            print("MCX quote request failed: %s" % exc)
+
         results = {}
-        for spec in config.COMMODITIES.values():
-            data = self.fetch_one(spec)
-            if data and data.get("stale"):
-                print("%s: stale 15m bar (%ss old) - not tradable this pass."
-                      % (spec.name, data["age_seconds"]))
-            if data:
-                results[spec.symbol] = data
-            else:
-                print("No data for %s (%s)" % (spec.name, spec.symbol))
+        for spec in specs:
+            data = self.fetch_one(spec, quotes)
+            if not data:
+                print("No MCX quote for %s (%s)" % (spec.name, spec.tv_symbol))
+                continue
+            if data.get("stale"):
+                print("%s: quote not streaming - not tradable this pass." % spec.name)
+            if data.get("rollover"):
+                print("%s: %.2f jump is a contract roll - standing aside."
+                      % (spec.name, data["velocity_15m"] or 0.0))
+            if data.get("velocity_15m") is None:
+                print("%s: first bucket of the session - velocity needs two." % spec.name)
+            results[spec.symbol] = data
+        self.buckets.save()
         return results
 
 
@@ -282,7 +301,7 @@ class ReversalEngine:
         self.spec = spec
 
     def thresholds(self, data: dict) -> tuple[float, float, float]:
-        """(velocity, stop, target) in price points for this reading."""
+        """(velocity, stop, target) in quoted rupees for this reading."""
         tick = self.spec.tick or 0.0
         atr_value = _num(data.get("atr_15"))
         velocity = max(config.VELOCITY_ATR_FACTOR * atr_value,
@@ -293,13 +312,14 @@ class ReversalEngine:
         return tick_round(velocity, tick), tick_round(stop, tick), tick_round(target, tick)
 
     def evaluate(self, data: dict | None) -> dict | None:
-        if not data or data.get("stale"):
+        if not data or data.get("stale") or data.get("rollover"):
             return None
 
+        velocity = data.get("velocity_15m")
         spot = _num(data.get("spot"))
-        velocity = _num(data.get("velocity_15m"))
-        if spot <= 0:
+        if velocity is None or spot <= 0 or not data.get("gap_ok"):
             return None
+        velocity = _num(velocity)
 
         velocity_threshold, stop_points, target_points = self.thresholds(data)
         if velocity_threshold <= 0 or stop_points <= 0:
@@ -316,7 +336,9 @@ class ReversalEngine:
         base = {
             "symbol": data.get("symbol", self.spec.symbol),
             "display_name": data.get("display_name", self.spec.name),
-            "lot_size": self.spec.lot_size,
+            "point_value": self.spec.point_value,
+            "lot_label": self.spec.lot_label,
+            "quote_unit": self.spec.quote_unit,
             "velocity_15m": velocity,
             "velocity_threshold": velocity_threshold,
             "atr_15": _num(data.get("atr_15")),
@@ -360,15 +382,15 @@ def status_line(data: dict | None, spec: config.CommoditySpec) -> str:
     """One line of market state, used by the heartbeat."""
     if not data:
         return "- %s: `no data`" % notify.esc(spec.name)
-    velocity = _num(data.get("velocity_15m"))
+    velocity = data.get("velocity_15m")
     near = ""
-    if data.get("atr_15"):
-        if abs(velocity) >= config.VELOCITY_ATR_FACTOR * data["atr_15"] * 0.8:
+    if velocity is not None and data.get("atr_15"):
+        if abs(_num(velocity)) >= config.VELOCITY_ATR_FACTOR * data["atr_15"] * 0.8:
             near = " near-signal"
-    change = ""
-    if data.get("prev_close"):
-        pct = (data["spot"] - data["prev_close"]) / data["prev_close"] * 100.0
-        change = " (%+.2f%%)" % pct
+    change = " (%+.2f%%)" % _num(data.get("day_change_pct")) if data.get("day_change_pct") else ""
     stale = " STALE" if data.get("stale") else ""
-    return "- %s: `%s`%s 15m `%+g`%s%s" % (
-        notify.esc(spec.name), data["spot"], change, velocity, near, stale)
+    if data.get("rollover"):
+        stale += " ROLL"
+    velocity_text = "`--`" if velocity is None else ("`%+g`" % velocity)
+    return "- %s: `%s`%s 15m %s%s%s" % (
+        notify.esc(spec.name), data["spot"], change, velocity_text, near, stale)
