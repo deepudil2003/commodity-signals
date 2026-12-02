@@ -1,4 +1,4 @@
-"""One-lot paper trading ledger for the commodity reversal signals.
+"""One-lot paper trading ledger for the MCX reversal signals (rupees).
 
 Port of ``paper180_engine.py`` from the Nifty advisor:
 
@@ -6,10 +6,11 @@ Port of ``paper180_engine.py`` from the Nifty advisor:
   * an instrument can hold only one open trade at a time,
   * the position is marked to market on every pass and closed when price
     touches its stop or target,
-  * realised P&L = price points moved x contract size, accumulated into
-    ``meta.net_pnl`` so the end-of-day report has a running total.
+  * realised P&L = price points moved x point_value (rupees per point for
+    one MCX lot), accumulated into ``meta.net_pnl`` so the end-of-day report
+    has a running total.
 
-The ledger lives in ``data/paper_commodity_ledger.json`` and is committed
+The ledger lives in ``data/mcx_paper_ledger.json`` and is committed
 back to the repository by the workflow, so it survives between runs.
 """
 from __future__ import annotations
@@ -71,23 +72,25 @@ def save_ledger(ledger: dict) -> None:
 # --------------------------------------------------------------------------- #
 def _entry_message(pos: dict) -> str:
     return (
-        "🤖 *PAPER COMMODITY AUTO-TRADE ENTERED* 🤖\n\n"
-        "Commodity: `%s`\n"
+        "\U0001f916 *PAPER MCX AUTO-TRADE ENTERED* \U0001f916\n\n"
+        "Commodity: `%s` (MCX)\n"
         "Direction: `%s`\n"
         "Entry Price: `%s`\n"
         "Stop Loss: `%s`\n"
         "Target: `%s`\n"
-        "Lot Size: `1 (%g units)`\n\n"
-        "💡 One lot, managed 100%% on Cloud via GitHub Actions."
+        "Lot: `1 (%s)`\n"
+        "Point Value: `%s`\n\n"
+        "\U0001f4a1 One lot, paper-managed 100%% on Cloud via GitHub Actions."
     ) % (
         notify.esc(pos["name"]), notify.esc(notify.label(pos["type"])),
-        pos["entry"], pos["sl"], pos["target"], pos["lot_size"],
+        pos["entry"], pos["sl"], pos["target"],
+        notify.esc(pos.get("lot_label", "")), notify.currency(pos.get("point_value")),
     )
 
 
 def _exit_message(pos: dict) -> str:
     return (
-        "📢 *PAPER COMMODITY TRADE CLOSED* 📢\n\n"
+        "\U0001f4e2 *PAPER MCX TRADE CLOSED* \U0001f4e2\n\n"
         "Commodity: `%s`\n"
         "Type: `%s`\n"
         "Exit Price: `%s`\n"
@@ -121,7 +124,7 @@ def manage_open_positions(ledger: dict, all_data: dict) -> float:
             continue
 
         spot = float(data["spot"])
-        lot_size = float(pos.get("lot_size") or pos.get("lots") or 1)
+        point_value = float(pos.get("point_value") or pos.get("lot_size") or 1)
         is_long = str(pos.get("type", "")).startswith("BULLISH")
 
         if is_long:
@@ -142,7 +145,7 @@ def manage_open_positions(ledger: dict, all_data: dict) -> float:
                 status = None
 
         pos["current_price"] = spot
-        pos["pnl"] = round(points * lot_size, 2)
+        pos["pnl"] = round(points * point_value, 2)
 
         if status is None:
             unrealized += pos["pnl"]
@@ -172,7 +175,8 @@ def open_new_positions(ledger: dict, signals: Iterable[dict],
             continue
 
         spec = config.COMMODITIES.get(symbol)
-        lot_size = float(signal.get("lot_size") or (spec.lot_size if spec else 1))
+        point_value = float(signal.get("point_value") or (spec.point_value if spec else 1))
+        lot_label = signal.get("lot_label") or (spec.lot_label if spec else "1 lot")
         position = {
             "id": len(ledger["positions"]) + 1,
             "timestamp": notify.ist_now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -183,7 +187,8 @@ def open_new_positions(ledger: dict, signals: Iterable[dict],
             "sl": signal["sl"],
             "target": signal["target"],
             "lots": 1,
-            "lot_size": lot_size,
+            "point_value": point_value,
+            "lot_label": lot_label,
             "status": "OPEN",
             "pnl": 0.0,
             "current_price": round(float(signal["entry"]), 6),

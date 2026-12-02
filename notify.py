@@ -15,6 +15,8 @@ from datetime import datetime, timedelta
 
 import requests
 
+import config
+
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
@@ -124,5 +126,10 @@ def label(value) -> str:
 
 
 def money(value) -> str:
-    """Signed dollar amount: '$ +4,920.00' / '$ -1,150.50'."""
-    return "$ {:+,.2f}".format(float(value or 0.0))
+    """Signed rupee amount: '\u20b9 +4,920.00' / '\u20b9 -1,150.50'."""
+    return "%s %s" % (config.CURRENCY, "{:+,.2f}".format(float(value or 0.0)))
+
+
+def currency(value) -> str:
+    """Unsigned rupee amount: '\u20b9 100.00'."""
+    return "%s %s" % (config.CURRENCY, "{:,.2f}".format(float(value or 0.0)))
