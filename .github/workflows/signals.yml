@@ -1,23 +1,26 @@
 name: MCX Signals + Paper Bot (INR)
 
-# One short poll per trigger: read the live MCX quote, record the 15m bucket,
-# fire any NEW reversal signal, manage the one-lot rupee paper ledger and send
-# any end-of-day summary that is owed. State lives in data/ and is committed
-# back, so two polls can never repeat the same alert or the same paper trade.
+# One 15-minute scan per bar, for the whole MCX session (09:00-23:30 IST).
 #
-# Cron is in UTC (IST = UTC+5:30). MCX trades 09:00-23:30 IST:
-#   03:30, 03:45 UTC        = 09:00, 09:15 IST (session open)
-#   04:00-17:45 UTC         = 09:30-23:15 IST
-#   18:00, 18:15 UTC        = 23:30 IST last scan, 23:45 IST EOD report
-# A tick that lands outside those windows still runs the report / heartbeat
-# path, and the reporter sends the newest closed session that is unreported,
-# so a delayed schedule catches up instead of losing the day.
+# GitHub's scheduler delivers this workflow's cron only a few times a day, so a
+# design that needs one run per 15-minute slot cannot work: a signal needs two
+# polls in adjacent buckets, and two rare triggers almost never land that way.
+# So every delivered trigger runs one block that scans at each 15-minute
+# boundary, and the blocks chain - the next trigger is already queued behind the
+# running job and starts the moment this one ends. GitHub caps a job at six
+# hours, hence 21000 seconds (~5h50m) per block.
+#
+# Cron is in UTC (IST = UTC+5:30):
+#   03:00-03:45 UTC  pre-open (08:30-08:45 IST); a block waits for the 09:00 open
+#   04:00-17:45 UTC  the session itself
+#   18:00-18:45 UTC  23:30-00:15 IST: last scans, then the 23:45 EOD report
+#
+# State lives in data/ and is committed when a block ends, so a later block
+# never repeats an alert or re-opens a paper trade.
 
 on:
   schedule:
-    - cron: '30,45 3 * * 1-5'
-    - cron: '*/15 4-17 * * 1-5'
-    - cron: '0,15 18 * * 1-5'
+    - cron: '*/15 3-18 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -30,7 +33,7 @@ concurrency:
 jobs:
   poll:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 360
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -68,17 +71,30 @@ jobs:
           print("Telegram bot OK: @%s" % r.json()["result"].get("username"))
           PY
 
-      - name: Signals + paper engine (one pass)
+      # One scan at each 15-minute boundary until the 23:45 IST end-of-day
+      # slot. Four requests an hour, which the quote feed handles happily.
+      - name: Signals + paper engine (a scan every 15 minutes)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          ONCE: '1'
+          PYTHONUNBUFFERED: '1'
           MAX_BUCKET_GAP_BUCKETS: '2'
           HEARTBEAT_INTERVAL: '1800'
-        run: python intraday_commodity_signals.py
+        run: |
+          BLOCK_SECONDS=$(python -c "import config,signal_engine as s; n=s.ist_now(); e=n.replace(hour=config.EOD_DUE_MIN//60,minute=config.EOD_DUE_MIN%60,second=0,microsecond=0); print(max(60,min(int((e-n).total_seconds()),21000)))")
+          BLOCK_END=$(( $(date +%s) + BLOCK_SECONDS ))
+          echo "Block of ${BLOCK_SECONDS}s, polling until $(date -u -d @$BLOCK_END '+%H:%M UTC')."
 
-      # Idempotent: sends the newest closed session the ledger has not
-      # recorded yet, so this also covers a tick that landed after midnight.
+          set +e
+          while [ "$(date +%s)" -lt "$BLOCK_END" ]; do
+            python intraday_commodity_signals.py --once
+            echo "Pass done $(date -u '+%H:%M:%S UTC') - next scan at the 15-minute boundary."
+            sleep $(( 900 - $(date +%s) % 900 ))
+          done
+          echo "Block complete - handing over to the end-of-day step."
+
+      # Idempotent: sends the newest closed session the ledger has not recorded
+      # yet, so a block that ends after midnight still ships the summary.
       - name: End-of-day P&L report
         if: always()
         env:
