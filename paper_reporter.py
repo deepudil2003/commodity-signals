@@ -57,12 +57,56 @@ def is_trading_day(day) -> bool:
 # --------------------------------------------------------------------------- #
 # Numbers
 # --------------------------------------------------------------------------- #
-def session_stats(ledger: dict, session) -> dict:
+def live_prices() -> dict[str, float]:
+    """Latest quoted price per commodity symbol; {} when the feed is down.
+
+    A plain quote request, not a feed pass: marking open trades to market must
+    not record a 15-minute bucket outside the session.
+    """
+    try:
+        import signal_engine
+        feed = signal_engine.McxFeed()
+        quotes = feed._post([spec.tv_symbol for spec in config.COMMODITIES.values()])
+    except Exception as exc:
+        print("Could not read live prices for MTM: %s" % exc)
+        return {}
+
+    prices = {}
+    for symbol, spec in config.COMMODITIES.items():
+        try:
+            close = float((quotes.get(spec.tv_symbol) or {}).get("close"))
+        except (TypeError, ValueError):
+            continue
+        if close > 0:
+            prices[symbol] = close
+    return prices
+
+
+def position_pnl(position: dict, prices: dict | None = None) -> float:
+    """P&L of one open trade at the latest price, else its last stored mark."""
+    marked = float(position.get("pnl") or 0.0)
+    spot = (prices or {}).get(position.get("symbol"))
+    if not spot:
+        return marked
+    entry = float(position.get("entry") or 0.0)
+    point_value = float(position.get("point_value") or 1)
+    if str(position.get("type", "")).startswith("BULLISH"):
+        points = spot - entry
+    else:
+        points = entry - spot
+    return round(points * point_value, 2)
+
+
+def session_stats(ledger: dict, session, prices: dict | None = None) -> dict:
     """High-level numbers for one session, from the paper ledger.
 
     A trade counts for ``session`` when it was CLOSED on that date
     (``exit_time``), which is what a daily report is about. Trades still open
     are summarised separately as MTM so the report never mixes the two.
+
+    ``prices`` marks the open trades to market. Without it the report would
+    print the stored ``pnl``, which is only refreshed while the session runs,
+    so every open trade would show a zero MTM.
     """
     positions = ledger.get("positions", []) or []
     closed = [p for p in positions
@@ -72,7 +116,7 @@ def session_stats(ledger: dict, session) -> dict:
     open_positions = [p for p in positions if p.get("status") == "OPEN"]
 
     realised = sum(float(p.get("pnl") or 0.0) for p in closed)
-    unrealised = sum(float(p.get("pnl") or 0.0) for p in open_positions)
+    unrealised = sum(position_pnl(p, prices) for p in open_positions)
     trades = len(closed)
 
     return {
@@ -91,10 +135,13 @@ def session_stats(ledger: dict, session) -> dict:
     }
 
 
-def summary_message(session, ledger: dict | None = None, note: str = "") -> str:
+def summary_message(session, ledger: dict | None = None, note: str = "",
+                    prices: dict | None = None) -> str:
     """The high-level EOD message: trades, WINS/LOSS, win rate, P/L."""
     ledger = ledger if ledger is not None else load_ledger()
-    stats = session_stats(ledger, session)
+    if prices is None:
+        prices = live_prices()
+    stats = session_stats(ledger, session, prices=prices)
 
     lines = ["\U0001f4ca *EOD %s*" % stats["session"], ""]
     if stats["trades"] == 0:
