@@ -81,7 +81,7 @@ jobs:
           MAX_BUCKET_GAP_BUCKETS: '2'
           HEARTBEAT_INTERVAL: '1800'
         run: |
-          BLOCK_SECONDS=$(python -c "import config,signal_engine as s; n=s.ist_now(); e=n.replace(hour=config.EOD_DUE_MIN//60,minute=config.EOD_DUE_MIN%60,second=0,microsecond=0); print(max(60,min(int((e-n).total_seconds()),21000)))")
+          BLOCK_SECONDS=${BLOCK_SECONDS:-$(python -c "import config,signal_engine as s; n=s.ist_now(); e=n.replace(hour=config.EOD_DUE_MIN//60,minute=config.EOD_DUE_MIN%60,second=0,microsecond=0); print(max(60,min(int((e-n).total_seconds()),21000)))")}
           BLOCK_END=$(( $(date +%s) + BLOCK_SECONDS ))
           echo "Block of ${BLOCK_SECONDS}s, polling until $(date -u -d @$BLOCK_END '+%H:%M UTC')."
 
@@ -89,7 +89,11 @@ jobs:
           while [ "$(date +%s)" -lt "$BLOCK_END" ]; do
             python intraday_commodity_signals.py --once
             echo "Pass done $(date -u '+%H:%M:%S UTC') - next scan at the 15-minute boundary."
-            sleep $(( 900 - $(date +%s) % 900 ))
+            remaining=$(( BLOCK_END - $(date +%s) ))
+            [ "$remaining" -le 0 ] && break
+            pause=$(( 900 - $(date +%s) % 900 ))
+            [ "$pause" -gt "$remaining" ] && pause=$remaining
+            sleep "$pause"
           done
           echo "Block complete - handing over to the end-of-day step."
 
