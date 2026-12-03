@@ -1,0 +1,54 @@
+name: Resend EOD report
+
+# Manual, single-purpose helper: send the end-of-day summary for one session
+# again, marked as corrected. It sends only the message - last_reported_date in
+# the ledger is left alone, so nothing else re-sends or skips a real session.
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Session to report (YYYY-MM-DD)'
+        required: true
+        default: '2026-12-02'
+      note:
+        description: 'Note line appended to the message'
+        required: false
+        default: ''
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Send report
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REPORT_DATE: ${{ inputs.date }}
+          REPORT_NOTE: ${{ inputs.note }}
+        run: |
+          python - <<'PY'
+          import os
+          import paper_reporter
+          import notify
+
+          day = os.environ["REPORT_DATE"].strip()
+          note = (os.environ.get("REPORT_NOTE") or "").strip()
+          message = paper_reporter.summary_message(day, note=note)
+          if not notify.send_telegram(message):
+              raise SystemExit("Telegram rejected the report - nothing sent")
+          print("Sent report for %s" % day)
+          print(message)
+          PY
