@@ -1,9 +1,9 @@
 {
   "meta": {
     "start_date": "2026-12-02",
-    "total_trades": 8,
-    "net_pnl": 9900.0,
-    "unrealized_pnl": 152420.0,
+    "total_trades": 13,
+    "net_pnl": 41500.0,
+    "unrealized_pnl": 181795.0,
     "last_signal_keys": {}
   },
   "positions": [
@@ -73,9 +73,11 @@
       "lots": 1,
       "point_value": 100.0,
       "lot_label": "1 kg",
-      "status": "OPEN",
-      "pnl": 124900.0,
-      "current_price": 126307.0
+      "status": "CLOSED_SL",
+      "pnl": -104300.0,
+      "current_price": 128599.0,
+      "exit_price": 128599.0,
+      "exit_time": "2026-12-04 19:24:11"
     },
     {
       "id": 5,
@@ -90,8 +92,8 @@
       "point_value": 100.0,
       "lot_label": "100 bbl",
       "status": "OPEN",
-      "pnl": 3800.0,
-      "current_price": 7734.0
+      "pnl": 7300.0,
+      "current_price": 7699.0
     },
     {
       "id": 6,
@@ -105,9 +107,11 @@
       "lots": 1,
       "point_value": 1250.0,
       "lot_label": "1250 mmBtu",
-      "status": "OPEN",
-      "pnl": 1625.0,
-      "current_price": 342.1
+      "status": "CLOSED_TARGET",
+      "pnl": 11875.0,
+      "current_price": 333.9,
+      "exit_price": 333.9,
+      "exit_time": "2026-12-04 21:30:02"
     },
     {
       "id": 7,
@@ -121,9 +125,11 @@
       "lots": 1,
       "point_value": 2500.0,
       "lot_label": "2500 kg",
-      "status": "OPEN",
-      "pnl": 9375.0,
-      "current_price": 1161.1
+      "status": "CLOSED_SL",
+      "pnl": -20875.0,
+      "current_price": 1173.2,
+      "exit_price": 1173.2,
+      "exit_time": "2026-12-04 20:00:02"
     },
     {
       "id": 8,
@@ -137,11 +143,95 @@
       "lots": 1,
       "point_value": 30.0,
       "lot_label": "30 kg",
+      "status": "CLOSED_TARGET",
+      "pnl": 167400.0,
+      "current_price": 159177.0,
+      "exit_price": 159177.0,
+      "exit_time": "2026-12-04 19:24:11"
+    },
+    {
+      "id": 9,
+      "timestamp": "2026-12-04 19:45:08",
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 129245.0,
+      "sl": 128462.0,
+      "target": 130984.0,
+      "lots": 1,
+      "point_value": 100.0,
+      "lot_label": "1 kg",
       "status": "OPEN",
-      "pnl": 12720.0,
-      "current_price": 154021.0
+      "pnl": 111400.0,
+      "current_price": 130359.0
+    },
+    {
+      "id": 10,
+      "timestamp": "2026-12-04 19:45:09",
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 160555.0,
+      "sl": 158890.0,
+      "target": 164251.0,
+      "lots": 1,
+      "point_value": 30.0,
+      "lot_label": "30 kg",
+      "status": "OPEN",
+      "pnl": 62220.0,
+      "current_price": 162629.0
+    },
+    {
+      "id": 11,
+      "timestamp": "2026-12-04 20:30:02",
+      "symbol": "COPPER",
+      "name": "Copper",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 1173.0,
+      "sl": 1180.5,
+      "target": 1156.4,
+      "lots": 1,
+      "point_value": 2500.0,
+      "lot_label": "2500 kg",
+      "status": "CLOSED_SL",
+      "pnl": -22500.0,
+      "current_price": 1182.0,
+      "exit_price": 1182.0,
+      "exit_time": "2026-12-04 23:00:05"
+    },
+    {
+      "id": 12,
+      "timestamp": "2026-12-04 21:45:03",
+      "symbol": "NATURALGAS",
+      "name": "Natural Gas",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 335.0,
+      "sl": 331.2,
+      "target": 343.4,
+      "lots": 1,
+      "point_value": 1250.0,
+      "lot_label": "1250 mmBtu",
+      "status": "OPEN",
+      "pnl": -625.0,
+      "current_price": 334.5
+    },
+    {
+      "id": 13,
+      "timestamp": "2026-12-04 23:15:02",
+      "symbol": "COPPER",
+      "name": "Copper",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 1180.05,
+      "sl": 1187.55,
+      "target": 1163.45,
+      "lots": 1,
+      "point_value": 2500.0,
+      "lot_label": "2500 kg",
+      "status": "OPEN",
+      "pnl": 1500.0,
+      "current_price": 1179.45
     }
   ],
   "daily_history": [],
-  "last_reported_date": "2026-12-03"
+  "last_reported_date": "2026-12-04"
 }
