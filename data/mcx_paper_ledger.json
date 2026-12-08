@@ -1,9 +1,9 @@
 {
   "meta": {
     "start_date": "2026-12-02",
-    "total_trades": 17,
-    "net_pnl": -29090.0,
-    "unrealized_pnl": 33905.0,
+    "total_trades": 20,
+    "net_pnl": -118930.0,
+    "unrealized_pnl": 73975.0,
     "last_signal_keys": {}
   },
   "positions": [
@@ -91,9 +91,11 @@
       "lots": 1,
       "point_value": 100.0,
       "lot_label": "100 bbl",
-      "status": "OPEN",
-      "pnl": 14300.0,
-      "current_price": 7629.0
+      "status": "CLOSED_TARGET",
+      "pnl": 22800.0,
+      "current_price": 7544.0,
+      "exit_price": 7544.0,
+      "exit_time": "2026-12-08 09:15:03"
     },
     {
       "id": 6,
@@ -162,8 +164,8 @@
       "point_value": 100.0,
       "lot_label": "1 kg",
       "status": "OPEN",
-      "pnl": 22500.0,
-      "current_price": 129470.0
+      "pnl": 84100.0,
+      "current_price": 130086.0
     },
     {
       "id": 10,
@@ -250,8 +252,8 @@
       "point_value": 1250.0,
       "lot_label": "1250 mmBtu",
       "status": "OPEN",
-      "pnl": -3250.0,
-      "current_price": 324.5
+      "pnl": 9250.0,
+      "current_price": 334.5
     },
     {
       "id": 15,
@@ -283,9 +285,11 @@
       "lots": 1,
       "point_value": 30.0,
       "lot_label": "30 kg",
-      "status": "OPEN",
-      "pnl": -4020.0,
-      "current_price": 157811.0
+      "status": "CLOSED_SL",
+      "pnl": -94140.0,
+      "current_price": 160815.0,
+      "exit_price": 160815.0,
+      "exit_time": "2026-12-08 09:15:03"
     },
     {
       "id": 17,
@@ -299,11 +303,61 @@
       "lots": 1,
       "point_value": 2500.0,
       "lot_label": "2500 kg",
+      "status": "CLOSED_SL",
+      "pnl": -18500.0,
+      "current_price": 1169.65,
+      "exit_price": 1169.65,
+      "exit_time": "2026-12-08 09:15:04"
+    },
+    {
+      "id": 18,
+      "timestamp": "2026-12-08 09:30:02",
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 161165.0,
+      "sl": 159597.0,
+      "target": 164646.0,
+      "lots": 1,
+      "point_value": 30.0,
+      "lot_label": "30 kg",
       "status": "OPEN",
-      "pnl": 4375.0,
-      "current_price": 1160.5
+      "pnl": -22950.0,
+      "current_price": 160400.0
+    },
+    {
+      "id": 19,
+      "timestamp": "2026-12-08 09:45:02",
+      "symbol": "COPPER",
+      "name": "Copper",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 1168.05,
+      "sl": 1175.05,
+      "target": 1152.5,
+      "lots": 1,
+      "point_value": 2500.0,
+      "lot_label": "2500 kg",
+      "status": "OPEN",
+      "pnl": -1125.0,
+      "current_price": 1168.5
+    },
+    {
+      "id": 20,
+      "timestamp": "2026-12-08 10:45:01",
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 7549.0,
+      "sl": 7476.0,
+      "target": 7711.0,
+      "lots": 1,
+      "point_value": 100.0,
+      "lot_label": "100 bbl",
+      "status": "OPEN",
+      "pnl": 4700.0,
+      "current_price": 7596.0
     }
   ],
   "daily_history": [],
-  "last_reported_date": "2026-12-04"
+  "last_reported_date": "2026-12-07"
 }
