@@ -1,9 +1,9 @@
 {
   "meta": {
     "start_date": "2026-12-02",
-    "total_trades": 22,
-    "net_pnl": -168665.0,
-    "unrealized_pnl": 67345.0,
+    "total_trades": 23,
+    "net_pnl": -174040.0,
+    "unrealized_pnl": 21075.0,
     "last_signal_keys": {}
   },
   "positions": [
@@ -164,8 +164,8 @@
       "point_value": 100.0,
       "lot_label": "1 kg",
       "status": "OPEN",
-      "pnl": 47500.0,
-      "current_price": 129720.0
+      "pnl": -14600.0,
+      "current_price": 129099.0
     },
     {
       "id": 10,
@@ -342,8 +342,8 @@
       "point_value": 2500.0,
       "lot_label": "2500 kg",
       "status": "OPEN",
-      "pnl": 3250.0,
-      "current_price": 1166.75
+      "pnl": -500.0,
+      "current_price": 1168.25
     },
     {
       "id": 20,
@@ -358,8 +358,8 @@
       "point_value": 100.0,
       "lot_label": "100 bbl",
       "status": "OPEN",
-      "pnl": 6100.0,
-      "current_price": 7610.0
+      "pnl": 4100.0,
+      "current_price": 7590.0
     },
     {
       "id": 21,
@@ -374,8 +374,8 @@
       "point_value": 30.0,
       "lot_label": "30 kg",
       "status": "OPEN",
-      "pnl": 9120.0,
-      "current_price": 158536.0
+      "pnl": 31200.0,
+      "current_price": 157800.0
     },
     {
       "id": 22,
@@ -389,11 +389,29 @@
       "lots": 1,
       "point_value": 1250.0,
       "lot_label": "1250 mmBtu",
+      "status": "CLOSED_SL",
+      "pnl": -5375.0,
+      "current_price": 332.5,
+      "exit_price": 332.5,
+      "exit_time": "2026-12-09 10:45:03"
+    },
+    {
+      "id": 23,
+      "timestamp": "2026-12-09 11:45:01",
+      "symbol": "NATURALGAS",
+      "name": "Natural Gas",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 333.9,
+      "sl": 330.4,
+      "target": 341.7,
+      "lots": 1,
+      "point_value": 1250.0,
+      "lot_label": "1250 mmBtu",
       "status": "OPEN",
-      "pnl": 1375.0,
-      "current_price": 337.9
+      "pnl": 875.0,
+      "current_price": 334.6
     }
   ],
   "daily_history": [],
-  "last_reported_date": "2026-12-07"
+  "last_reported_date": "2026-12-08"
 }
