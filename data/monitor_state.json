@@ -1,11 +1,11 @@
 {
   "date": "2026-12-09",
   "last_signal": {
-    "SILVER": "BEARISH_REVERSAL (15m)_SILVER_1996440",
-    "CRUDEOIL": "BEARISH_REVERSAL (15m)_CRUDEOIL_1996443",
-    "NATURALGAS": "BULLISH_REVERSAL (15m)_NATURALGAS_1996443",
-    "COPPER": "BULLISH_REVERSAL (15m)_COPPER_1996439",
-    "GOLD": "BEARISH_REVERSAL (15m)_GOLD_1996440"
+    "SILVER": "BULLISH_REVERSAL (15m)_SILVER_1996483",
+    "CRUDEOIL": "BEARISH_REVERSAL (15m)_CRUDEOIL_1996487",
+    "NATURALGAS": "BULLISH_REVERSAL (15m)_NATURALGAS_1996488",
+    "COPPER": "BULLISH_REVERSAL (15m)_COPPER_1996485",
+    "GOLD": "BEARISH_REVERSAL (15m)_GOLD_1996485"
   },
   "signals_today": [
     {
@@ -168,11 +168,88 @@
       "type": "BULLISH_REVERSAL (15m)",
       "entry": 334.6,
       "time": "12:15"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 160703.0,
+      "time": "22:15"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 7645.0,
+      "time": "22:15"
+    },
+    {
+      "symbol": "NATURALGAS",
+      "name": "Natural Gas",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 335.1,
+      "time": "22:15"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 7628.0,
+      "time": "22:30"
+    },
+    {
+      "symbol": "NATURALGAS",
+      "name": "Natural Gas",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 336.6,
+      "time": "22:30"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 130180.0,
+      "time": "22:45"
+    },
+    {
+      "symbol": "COPPER",
+      "name": "Copper",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 1177.4,
+      "time": "22:45"
+    },
+    {
+      "symbol": "NATURALGAS",
+      "name": "Natural Gas",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 340.2,
+      "time": "23:00"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 7618.0,
+      "time": "23:15"
+    },
+    {
+      "symbol": "NATURALGAS",
+      "name": "Natural Gas",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 341.0,
+      "time": "23:15"
+    },
+    {
+      "symbol": "NATURALGAS",
+      "name": "Natural Gas",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 342.6,
+      "time": "23:30"
     }
   ],
-  "last_heartbeat_ts": 1796798701.3986137,
-  "polls_today": 14,
+  "last_heartbeat_ts": 1796838302.6849186,
+  "polls_today": 22,
   "eod_date": null,
   "offhours_ping_date": "2026-12-09",
-  "last_poll_ist": "12:15:00"
+  "last_poll_ist": "23:30:00"
 }
