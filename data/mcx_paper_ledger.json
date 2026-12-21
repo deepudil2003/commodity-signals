@@ -1,9 +1,9 @@
 {
   "meta": {
     "start_date": "2026-12-02",
-    "total_trades": 52,
-    "net_pnl": -420340.0,
-    "unrealized_pnl": -8150.0,
+    "total_trades": 55,
+    "net_pnl": -481125.0,
+    "unrealized_pnl": 55450.0,
     "last_signal_keys": {}
   },
   "positions": [
@@ -848,8 +848,8 @@
       "point_value": 2500.0,
       "lot_label": "2500 kg",
       "status": "OPEN",
-      "pnl": -3750.0,
-      "current_price": 1143.0
+      "pnl": 11250.0,
+      "current_price": 1149.0
     },
     {
       "id": 48,
@@ -882,8 +882,8 @@
       "point_value": 100.0,
       "lot_label": "100 bbl",
       "status": "OPEN",
-      "pnl": -1500.0,
-      "current_price": 7537.0
+      "pnl": -2200.0,
+      "current_price": 7544.0
     },
     {
       "id": 50,
@@ -898,8 +898,8 @@
       "point_value": 100.0,
       "lot_label": "1 kg",
       "status": "OPEN",
-      "pnl": -35800.0,
-      "current_price": 125626.0
+      "pnl": 39800.0,
+      "current_price": 124870.0
     },
     {
       "id": 51,
@@ -913,9 +913,11 @@
       "lots": 1,
       "point_value": 30.0,
       "lot_label": "30 kg",
-      "status": "OPEN",
-      "pnl": 33900.0,
-      "current_price": 151175.0
+      "status": "CLOSED_SL",
+      "pnl": -47910.0,
+      "current_price": 148448.0,
+      "exit_price": 148448.0,
+      "exit_time": "2026-12-21 21:00:00"
     },
     {
       "id": 52,
@@ -929,9 +931,61 @@
       "lots": 1,
       "point_value": 1250.0,
       "lot_label": "1250 mmBtu",
+      "status": "CLOSED_SL",
+      "pnl": -7500.0,
+      "current_price": 326.3,
+      "exit_price": 326.3,
+      "exit_time": "2026-12-21 15:51:32"
+    },
+    {
+      "id": 53,
+      "timestamp": "2026-12-21 16:45:02",
+      "symbol": "NATURALGAS",
+      "name": "Natural Gas",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 327.1,
+      "sl": 322.9,
+      "target": 336.3,
+      "lots": 1,
+      "point_value": 1250.0,
+      "lot_label": "1250 mmBtu",
+      "status": "CLOSED_SL",
+      "pnl": -5375.0,
+      "current_price": 322.8,
+      "exit_price": 322.8,
+      "exit_time": "2026-12-21 17:45:01"
+    },
+    {
+      "id": 54,
+      "timestamp": "2026-12-21 18:30:01",
+      "symbol": "NATURALGAS",
+      "name": "Natural Gas",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 323.7,
+      "sl": 319.5,
+      "target": 332.9,
+      "lots": 1,
+      "point_value": 1250.0,
+      "lot_label": "1250 mmBtu",
       "status": "OPEN",
-      "pnl": -1000.0,
-      "current_price": 331.5
+      "pnl": -3000.0,
+      "current_price": 321.3
+    },
+    {
+      "id": 55,
+      "timestamp": "2026-12-21 21:15:03",
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 148870.0,
+      "sl": 147442.0,
+      "target": 152040.0,
+      "lots": 1,
+      "point_value": 30.0,
+      "lot_label": "30 kg",
+      "status": "OPEN",
+      "pnl": 9600.0,
+      "current_price": 149190.0
     }
   ],
   "daily_history": [],
