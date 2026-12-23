@@ -1,10 +1,10 @@
 {
   "date": "2026-12-23",
   "last_signal": {
-    "GOLD": "BEARISH_REVERSAL (15m)_GOLD_1997821",
+    "GOLD": "BULLISH_REVERSAL (15m)_GOLD_1997831",
     "SILVER": "BULLISH_REVERSAL (15m)_SILVER_1997819",
     "NATURALGAS": "BULLISH_REVERSAL (15m)_NATURALGAS_1997821",
-    "COPPER": "BULLISH_REVERSAL (15m)_COPPER_1997819"
+    "COPPER": "BULLISH_REVERSAL (15m)_COPPER_1997830"
   },
   "signals_today": [
     {
@@ -391,11 +391,32 @@
       "type": "BULLISH_REVERSAL (15m)",
       "entry": 327.9,
       "time": "20:45"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 124225.0,
+      "time": "23:00"
+    },
+    {
+      "symbol": "COPPER",
+      "name": "Copper",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 1149.75,
+      "time": "23:00"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 124368.0,
+      "time": "23:15"
     }
   ],
-  "last_heartbeat_ts": 1798039800.8463442,
-  "polls_today": 28,
+  "last_heartbeat_ts": 1798047901.6925278,
+  "polls_today": 33,
   "eod_date": null,
   "offhours_ping_date": "2026-12-23",
-  "last_poll_ist": "21:00:00"
+  "last_poll_ist": "23:30:00"
 }
