@@ -1,310 +1,65 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "last_signal": {
-    "NATURALGAS": "BEARISH_REVERSAL (15m)_NATURALGAS_1997736",
-    "COPPER": "BULLISH_REVERSAL (15m)_COPPER_1997727",
-    "SILVER": "BULLISH_REVERSAL (15m)_SILVER_1997726",
-    "GOLD": "BULLISH_REVERSAL (15m)_GOLD_1997726"
+    "GOLD": "BEARISH_REVERSAL (15m)_GOLD_1997776",
+    "SILVER": "BEARISH_REVERSAL (15m)_SILVER_1997776",
+    "NATURALGAS": "BULLISH_REVERSAL (15m)_NATURALGAS_1997777",
+    "COPPER": "BEARISH_REVERSAL (15m)_COPPER_1997775"
   },
   "signals_today": [
     {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 124270.0,
+      "time": "09:15"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 146831.0,
+      "time": "09:15"
+    },
+    {
       "symbol": "NATURALGAS",
       "name": "Natural Gas",
       "type": "BEARISH_REVERSAL (15m)",
-      "entry": 333.9,
-      "time": "16:00"
+      "entry": 328.0,
+      "time": "09:15"
     },
     {
       "symbol": "COPPER",
       "name": "Copper",
       "type": "BEARISH_REVERSAL (15m)",
-      "entry": 1143.35,
-      "time": "16:00"
-    },
-    {
-      "symbol": "SILVER",
-      "name": "Silver",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 146419.0,
-      "time": "16:15"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BEARISH_REVERSAL (15m)",
-      "entry": 333.3,
-      "time": "16:45"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 336.1,
-      "time": "17:00"
+      "entry": 1144.6,
+      "time": "09:15"
     },
     {
       "symbol": "GOLD",
       "name": "Gold",
       "type": "BEARISH_REVERSAL (15m)",
-      "entry": 123787.0,
-      "time": "17:15"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 337.1,
-      "time": "17:15"
+      "entry": 124060.0,
+      "time": "09:30"
     },
     {
       "symbol": "SILVER",
       "name": "Silver",
       "type": "BEARISH_REVERSAL (15m)",
-      "entry": 145800.0,
-      "time": "17:30"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BEARISH_REVERSAL (15m)",
-      "entry": 335.8,
-      "time": "17:30"
-    },
-    {
-      "symbol": "SILVER",
-      "name": "Silver",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 146108.0,
-      "time": "17:45"
+      "entry": 146423.0,
+      "time": "09:30"
     },
     {
       "symbol": "NATURALGAS",
       "name": "Natural Gas",
       "type": "BULLISH_REVERSAL (15m)",
-      "entry": 336.5,
-      "time": "17:45"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BEARISH_REVERSAL (15m)",
-      "entry": 333.9,
-      "time": "18:00"
-    },
-    {
-      "symbol": "GOLD",
-      "name": "Gold",
-      "type": "BEARISH_REVERSAL (15m)",
-      "entry": 123713.0,
-      "time": "18:15"
-    },
-    {
-      "symbol": "SILVER",
-      "name": "Silver",
-      "type": "BEARISH_REVERSAL (15m)",
-      "entry": 145627.0,
-      "time": "18:15"
-    },
-    {
-      "symbol": "COPPER",
-      "name": "Copper",
-      "type": "BEARISH_REVERSAL (15m)",
-      "entry": 1142.8,
-      "time": "18:15"
-    },
-    {
-      "symbol": "GOLD",
-      "name": "Gold",
-      "type": "BEARISH_REVERSAL (15m)",
-      "entry": 123470.0,
-      "time": "18:30"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 337.1,
-      "time": "18:45"
-    },
-    {
-      "symbol": "SILVER",
-      "name": "Silver",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 145867.0,
-      "time": "19:00"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BEARISH_REVERSAL (15m)",
-      "entry": 332.4,
-      "time": "19:00"
-    },
-    {
-      "symbol": "SILVER",
-      "name": "Silver",
-      "type": "BEARISH_REVERSAL (15m)",
-      "entry": 145599.0,
-      "time": "19:15"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BEARISH_REVERSAL (15m)",
-      "entry": 330.9,
-      "time": "19:15"
-    },
-    {
-      "symbol": "GOLD",
-      "name": "Gold",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 123803.0,
-      "time": "19:30"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 332.8,
-      "time": "19:30"
-    },
-    {
-      "symbol": "COPPER",
-      "name": "Copper",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 1143.65,
-      "time": "19:30"
-    },
-    {
-      "symbol": "GOLD",
-      "name": "Gold",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 123992.0,
-      "time": "19:45"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BEARISH_REVERSAL (15m)",
-      "entry": 331.5,
-      "time": "19:45"
-    },
-    {
-      "symbol": "GOLD",
-      "name": "Gold",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 124116.0,
-      "time": "20:00"
-    },
-    {
-      "symbol": "SILVER",
-      "name": "Silver",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 146249.0,
-      "time": "20:00"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 332.2,
-      "time": "20:00"
-    },
-    {
-      "symbol": "GOLD",
-      "name": "Gold",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 124380.0,
-      "time": "20:15"
-    },
-    {
-      "symbol": "SILVER",
-      "name": "Silver",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 147236.0,
-      "time": "20:15"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 333.4,
-      "time": "20:15"
-    },
-    {
-      "symbol": "COPPER",
-      "name": "Copper",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 1146.2,
-      "time": "20:15"
-    },
-    {
-      "symbol": "GOLD",
-      "name": "Gold",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 124603.0,
-      "time": "20:30"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BEARISH_REVERSAL (15m)",
-      "entry": 332.0,
-      "time": "20:30"
-    },
-    {
-      "symbol": "GOLD",
-      "name": "Gold",
-      "type": "BEARISH_REVERSAL (15m)",
-      "entry": 124430.0,
-      "time": "20:45"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 332.8,
-      "time": "20:45"
-    },
-    {
-      "symbol": "GOLD",
-      "name": "Gold",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 124600.0,
-      "time": "21:00"
-    },
-    {
-      "symbol": "SILVER",
-      "name": "Silver",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 147733.0,
-      "time": "21:00"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 333.9,
-      "time": "21:00"
-    },
-    {
-      "symbol": "COPPER",
-      "name": "Copper",
-      "type": "BULLISH_REVERSAL (15m)",
-      "entry": 1150.1,
-      "time": "21:15"
-    },
-    {
-      "symbol": "NATURALGAS",
-      "name": "Natural Gas",
-      "type": "BEARISH_REVERSAL (15m)",
-      "entry": 332.2,
-      "time": "23:30"
+      "entry": 328.9,
+      "time": "09:45"
     }
   ],
-  "last_heartbeat_ts": 1797960633.928689,
-  "polls_today": 28,
+  "last_heartbeat_ts": 1797998401.5302124,
+  "polls_today": 4,
   "eod_date": null,
-  "offhours_ping_date": "2026-12-22",
-  "last_poll_ist": "23:30:00"
+  "offhours_ping_date": "2026-12-23",
+  "last_poll_ist": "09:45:00"
 }
