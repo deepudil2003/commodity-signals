@@ -2,9 +2,9 @@
   "date": "2026-12-25",
   "last_signal": {},
   "signals_today": [],
-  "last_heartbeat_ts": 1798211700.3662853,
-  "polls_today": 26,
+  "last_heartbeat_ts": 1798221600.8001165,
+  "polls_today": 30,
   "eod_date": null,
   "offhours_ping_date": "2026-12-25",
-  "last_poll_ist": "21:15:00"
+  "last_poll_ist": "23:30:00"
 }
