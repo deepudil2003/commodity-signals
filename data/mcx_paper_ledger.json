@@ -1,9 +1,9 @@
 {
   "meta": {
     "start_date": "2026-12-02",
-    "total_trades": 66,
-    "net_pnl": -343135.0,
-    "unrealized_pnl": 65060.0,
+    "total_trades": 70,
+    "net_pnl": -373535.0,
+    "unrealized_pnl": 183065.0,
     "last_signal_keys": {}
   },
   "positions": [
@@ -848,8 +848,8 @@
       "point_value": 2500.0,
       "lot_label": "2500 kg",
       "status": "OPEN",
-      "pnl": 21000.0,
-      "current_price": 1152.9
+      "pnl": 8000.0,
+      "current_price": 1147.7
     },
     {
       "id": 48,
@@ -881,9 +881,11 @@
       "lots": 1,
       "point_value": 100.0,
       "lot_label": "100 bbl",
-      "status": "OPEN",
-      "pnl": 2100.0,
-      "current_price": 7501.0
+      "status": "CLOSED_SL",
+      "pnl": -8000.0,
+      "current_price": 7602.0,
+      "exit_price": 7602.0,
+      "exit_time": "2026-12-28 16:45:02"
     },
     {
       "id": 50,
@@ -1132,8 +1134,8 @@
       "point_value": 100.0,
       "lot_label": "1 kg",
       "status": "OPEN",
-      "pnl": 37100.0,
-      "current_price": 125344.0
+      "pnl": 114600.0,
+      "current_price": 124569.0
     },
     {
       "id": 64,
@@ -1148,8 +1150,8 @@
       "point_value": 30.0,
       "lot_label": "30 kg",
       "status": "OPEN",
-      "pnl": 1860.0,
-      "current_price": 150138.0
+      "pnl": 49440.0,
+      "current_price": 148552.0
     },
     {
       "id": 65,
@@ -1181,9 +1183,79 @@
       "lots": 1,
       "point_value": 1250.0,
       "lot_label": "1250 mmBtu",
+      "status": "CLOSED_SL",
+      "pnl": -26375.0,
+      "current_price": 296.2,
+      "exit_price": 296.2,
+      "exit_time": "2026-12-28 16:37:13"
+    },
+    {
+      "id": 67,
+      "timestamp": "2026-12-28 17:00:02",
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 7625.0,
+      "sl": 7561.0,
+      "target": 7767.0,
+      "lots": 1,
+      "point_value": 100.0,
+      "lot_label": "100 bbl",
+      "status": "CLOSED_SL",
+      "pnl": -9900.0,
+      "current_price": 7526.0,
+      "exit_price": 7526.0,
+      "exit_time": "2026-12-28 20:15:04"
+    },
+    {
+      "id": 68,
+      "timestamp": "2026-12-28 17:00:03",
+      "symbol": "NATURALGAS",
+      "name": "Natural Gas",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 295.9,
+      "sl": 300.0,
+      "target": 286.8,
+      "lots": 1,
+      "point_value": 1250.0,
+      "lot_label": "1250 mmBtu",
+      "status": "CLOSED_TARGET",
+      "pnl": 13875.0,
+      "current_price": 284.8,
+      "exit_price": 284.8,
+      "exit_time": "2026-12-28 20:00:03"
+    },
+    {
+      "id": 69,
+      "timestamp": "2026-12-28 20:15:05",
+      "symbol": "NATURALGAS",
+      "name": "Natural Gas",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 283.2,
+      "sl": 287.5,
+      "target": 273.7,
+      "lots": 1,
+      "point_value": 1250.0,
+      "lot_label": "1250 mmBtu",
       "status": "OPEN",
-      "pnl": 3000.0,
-      "current_price": 319.7
+      "pnl": 11125.0,
+      "current_price": 274.3
+    },
+    {
+      "id": 70,
+      "timestamp": "2026-12-28 20:45:05",
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 7459.0,
+      "sl": 7524.0,
+      "target": 7316.0,
+      "lots": 1,
+      "point_value": 100.0,
+      "lot_label": "100 bbl",
+      "status": "OPEN",
+      "pnl": -100.0,
+      "current_price": 7460.0
     }
   ],
   "daily_history": [],
