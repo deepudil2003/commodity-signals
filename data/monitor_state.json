@@ -248,7 +248,7 @@
   ],
   "last_heartbeat_ts": 1798560009.6486511,
   "polls_today": 25,
-  "eod_date": null,
+  "eod_date": "2026-12-29",
   "offhours_ping_date": "2026-12-29",
   "last_poll_ist": "22:00:00"
 }
