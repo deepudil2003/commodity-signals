@@ -1,10 +1,10 @@
 {
   "date": "2026-12-30",
   "last_signal": {
-    "GOLD": "BULLISH_REVERSAL (15m)_GOLD_1998453",
-    "SILVER": "BULLISH_REVERSAL (15m)_SILVER_1998453",
-    "CRUDEOIL": "BULLISH_REVERSAL (15m)_CRUDEOIL_1998454",
-    "COPPER": "BULLISH_REVERSAL (15m)_COPPER_1998454"
+    "GOLD": "BEARISH_REVERSAL (15m)_GOLD_1998497",
+    "SILVER": "BEARISH_REVERSAL (15m)_SILVER_1998497",
+    "CRUDEOIL": "BEARISH_REVERSAL (15m)_CRUDEOIL_1998491",
+    "COPPER": "BEARISH_REVERSAL (15m)_COPPER_1998497"
   },
   "signals_today": [
     {
@@ -132,11 +132,326 @@
       "type": "BULLISH_REVERSAL (15m)",
       "entry": 1149.0,
       "time": "11:00"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 123295.0,
+      "time": "16:30"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 146500.0,
+      "time": "16:30"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 7231.0,
+      "time": "16:30"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 146225.0,
+      "time": "16:45"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 7219.0,
+      "time": "16:45"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 7215.0,
+      "time": "17:15"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 122957.0,
+      "time": "17:30"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 145710.0,
+      "time": "17:30"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 146038.0,
+      "time": "17:45"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 7220.0,
+      "time": "17:45"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 122845.0,
+      "time": "18:00"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 122750.0,
+      "time": "18:30"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 145805.0,
+      "time": "18:30"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 7201.0,
+      "time": "18:30"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 7233.0,
+      "time": "18:45"
+    },
+    {
+      "symbol": "COPPER",
+      "name": "Copper",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 1151.45,
+      "time": "18:45"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 145498.0,
+      "time": "19:00"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 7252.0,
+      "time": "19:00"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 122990.0,
+      "time": "19:15"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 146559.0,
+      "time": "19:15"
+    },
+    {
+      "symbol": "COPPER",
+      "name": "Copper",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 1153.7,
+      "time": "19:15"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 123221.0,
+      "time": "19:30"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 146909.0,
+      "time": "19:30"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 7245.0,
+      "time": "19:30"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 123505.0,
+      "time": "19:45"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 147339.0,
+      "time": "19:45"
+    },
+    {
+      "symbol": "COPPER",
+      "name": "Copper",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 1155.35,
+      "time": "19:45"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 147000.0,
+      "time": "20:00"
+    },
+    {
+      "symbol": "COPPER",
+      "name": "Copper",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 1153.15,
+      "time": "20:00"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 123550.0,
+      "time": "20:15"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 147265.0,
+      "time": "20:15"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "name": "Crude Oil",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 7219.0,
+      "time": "20:15"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 123930.0,
+      "time": "20:30"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 147695.0,
+      "time": "20:30"
+    },
+    {
+      "symbol": "COPPER",
+      "name": "Copper",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 1154.8,
+      "time": "20:30"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 123756.0,
+      "time": "20:45"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 147055.0,
+      "time": "20:45"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 146800.0,
+      "time": "21:00"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 123428.0,
+      "time": "21:15"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 146270.0,
+      "time": "21:15"
+    },
+    {
+      "symbol": "COPPER",
+      "name": "Copper",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 1152.3,
+      "time": "21:15"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 123318.0,
+      "time": "21:30"
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 122993.0,
+      "time": "21:45"
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 145599.0,
+      "time": "21:45"
+    },
+    {
+      "symbol": "COPPER",
+      "name": "Copper",
+      "type": "BEARISH_REVERSAL (15m)",
+      "entry": 1150.6,
+      "time": "21:45"
     }
   ],
-  "last_heartbeat_ts": 1798607702.722889,
-  "polls_today": 9,
+  "last_heartbeat_ts": 1798647302.4559073,
+  "polls_today": 33,
   "eod_date": "2026-12-29",
   "offhours_ping_date": "2026-12-30",
-  "last_poll_ist": "11:00:00"
+  "last_poll_ist": "21:45:00"
 }

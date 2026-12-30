@@ -1,9 +1,9 @@
 {
   "meta": {
     "start_date": "2026-12-02",
-    "total_trades": 74,
-    "net_pnl": -87635.0,
-    "unrealized_pnl": -2125.0,
+    "total_trades": 75,
+    "net_pnl": -126485.0,
+    "unrealized_pnl": 54625.0,
     "last_signal_keys": {}
   },
   "positions": [
@@ -848,8 +848,8 @@
       "point_value": 2500.0,
       "lot_label": "2500 kg",
       "status": "OPEN",
-      "pnl": 11250.0,
-      "current_price": 1149.0
+      "pnl": 15250.0,
+      "current_price": 1150.6
     },
     {
       "id": 48,
@@ -1294,8 +1294,8 @@
       "point_value": 100.0,
       "lot_label": "1 kg",
       "status": "OPEN",
-      "pnl": -43300.0,
-      "current_price": 123924.0
+      "pnl": 49800.0,
+      "current_price": 122993.0
     },
     {
       "id": 73,
@@ -1309,9 +1309,11 @@
       "lots": 1,
       "point_value": 30.0,
       "lot_label": "30 kg",
-      "status": "OPEN",
-      "pnl": 24450.0,
-      "current_price": 147608.0
+      "status": "CLOSED_SL",
+      "pnl": -38850.0,
+      "current_price": 145498.0,
+      "exit_price": 145498.0,
+      "exit_time": "2026-12-30 19:00:01"
     },
     {
       "id": 74,
@@ -1326,8 +1328,24 @@
       "point_value": 100.0,
       "lot_label": "100 bbl",
       "status": "OPEN",
-      "pnl": -2400.0,
-      "current_price": 7350.0
+      "pnl": 10500.0,
+      "current_price": 7221.0
+    },
+    {
+      "id": 75,
+      "timestamp": "2026-12-30 19:15:02",
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 146559.0,
+      "sl": 145352.0,
+      "target": 149239.0,
+      "lots": 1,
+      "point_value": 30.0,
+      "lot_label": "30 kg",
+      "status": "OPEN",
+      "pnl": -28800.0,
+      "current_price": 145599.0
     }
   ],
   "daily_history": [],
