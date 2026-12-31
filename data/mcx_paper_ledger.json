@@ -1,9 +1,9 @@
 {
   "meta": {
     "start_date": "2026-12-02",
-    "total_trades": 75,
-    "net_pnl": -172085.0,
-    "unrealized_pnl": 92400.0,
+    "total_trades": 78,
+    "net_pnl": -80410.0,
+    "unrealized_pnl": 18550.0,
     "last_signal_keys": {}
   },
   "positions": [
@@ -847,9 +847,11 @@
       "lots": 1,
       "point_value": 2500.0,
       "lot_label": "2500 kg",
-      "status": "OPEN",
-      "pnl": 12125.0,
-      "current_price": 1149.35
+      "status": "CLOSED_TARGET",
+      "pnl": 185375.0,
+      "current_price": 1218.65,
+      "exit_price": 1218.65,
+      "exit_time": "2026-12-31 09:15:01"
     },
     {
       "id": 48,
@@ -1293,9 +1295,11 @@
       "lots": 1,
       "point_value": 100.0,
       "lot_label": "1 kg",
-      "status": "OPEN",
-      "pnl": 63600.0,
-      "current_price": 122855.0
+      "status": "CLOSED_SL",
+      "pnl": -81000.0,
+      "current_price": 124301.0,
+      "exit_price": 124301.0,
+      "exit_time": "2026-12-31 09:15:02"
     },
     {
       "id": 73,
@@ -1327,9 +1331,11 @@
       "lots": 1,
       "point_value": 100.0,
       "lot_label": "100 bbl",
-      "status": "OPEN",
-      "pnl": 8800.0,
-      "current_price": 7238.0
+      "status": "CLOSED_SL",
+      "pnl": -12700.0,
+      "current_price": 7453.0,
+      "exit_price": 7453.0,
+      "exit_time": "2026-12-31 09:15:03"
     },
     {
       "id": 75,
@@ -1348,6 +1354,54 @@
       "current_price": 145039.0,
       "exit_price": 145039.0,
       "exit_time": "2026-12-30 23:28:11"
+    },
+    {
+      "id": 76,
+      "timestamp": "2026-12-31 09:15:03",
+      "symbol": "SILVER",
+      "name": "Silver",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 149100.0,
+      "sl": 147894.0,
+      "target": 151777.0,
+      "lots": 1,
+      "point_value": 30.0,
+      "lot_label": "30 kg",
+      "status": "OPEN",
+      "pnl": 19650.0,
+      "current_price": 149755.0
+    },
+    {
+      "id": 77,
+      "timestamp": "2026-12-31 09:30:01",
+      "symbol": "COPPER",
+      "name": "Copper",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 1223.7,
+      "sl": 1217.5,
+      "target": 1237.45,
+      "lots": 1,
+      "point_value": 2500.0,
+      "lot_label": "2500 kg",
+      "status": "OPEN",
+      "pnl": 4625.0,
+      "current_price": 1225.55
+    },
+    {
+      "id": 78,
+      "timestamp": "2026-12-31 09:45:03",
+      "symbol": "GOLD",
+      "name": "Gold",
+      "type": "BULLISH_REVERSAL (15m)",
+      "entry": 124541.0,
+      "sl": 123993.0,
+      "target": 125759.0,
+      "lots": 1,
+      "point_value": 100.0,
+      "lot_label": "1 kg",
+      "status": "OPEN",
+      "pnl": -13600.0,
+      "current_price": 124405.0
     }
   ],
   "daily_history": [],
