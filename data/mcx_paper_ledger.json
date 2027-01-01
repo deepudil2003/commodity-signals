@@ -3,7 +3,7 @@
     "start_date": "2026-12-02",
     "total_trades": 86,
     "net_pnl": -368885.0,
-    "unrealized_pnl": 4220.0,
+    "unrealized_pnl": 58410.0,
     "last_signal_keys": {}
   },
   "positions": [
@@ -1368,8 +1368,8 @@
       "point_value": 30.0,
       "lot_label": "30 kg",
       "status": "OPEN",
-      "pnl": 34470.0,
-      "current_price": 150249.0
+      "pnl": 41910.0,
+      "current_price": 150497.0
     },
     {
       "id": 77,
@@ -1492,8 +1492,8 @@
       "point_value": 100.0,
       "lot_label": "1 kg",
       "status": "OPEN",
-      "pnl": -37200.0,
-      "current_price": 124041.0
+      "pnl": 7200.0,
+      "current_price": 124485.0
     },
     {
       "id": 84,
@@ -1508,8 +1508,8 @@
       "point_value": 100.0,
       "lot_label": "100 bbl",
       "status": "OPEN",
-      "pnl": 4200.0,
-      "current_price": 7591.0
+      "pnl": 5800.0,
+      "current_price": 7607.0
     },
     {
       "id": 85,
@@ -1542,8 +1542,8 @@
       "point_value": 2500.0,
       "lot_label": "2500 kg",
       "status": "OPEN",
-      "pnl": -5125.0,
-      "current_price": 1213.3
+      "pnl": -4375.0,
+      "current_price": 1213.6
     }
   ],
   "daily_history": [],
